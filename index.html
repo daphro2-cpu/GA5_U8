@@ -3,433 +3,415 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unit 8 – Sketches in a Gallery | Online Practice</title>
+  <title>GA5 Unit 8 – Sketches in a Gallery</title>
   <style>
     :root{
       --purple:#7a68c7;
-      --purple-dark:#5e4cae;
-      --purple-light:#f3efff;
-      --blue:#4d9de0;
-      --green:#7bc96f;
-      --orange:#ffb454;
-      --red:#e85d75;
-      --text:#2f2f3a;
-      --muted:#6f7485;
+      --purple-dark:#5f4db3;
+      --purple-light:#efeafd;
+      --blue-soft:#e9eefc;
+      --green-bg:#e9f6e8;
+      --green-border:#8acc84;
+      --green-text:#235e27;
+      --red-bg:#fdecef;
+      --red-border:#eba1af;
+      --red-text:#b3364b;
+      --yellow-bg:#fff8e7;
+      --yellow-border:#edcf7b;
+      --yellow-text:#8b6200;
+      --text:#24324a;
+      --muted:#6c7892;
+      --bg:#f5f6fb;
       --card:#ffffff;
-      --bg:#f7f8fc;
-      --border:#d9dcef;
-      --shadow:0 8px 24px rgba(84, 74, 148, 0.10);
+      --border:#d8d9ec;
+      --shadow:0 8px 24px rgba(71, 73, 122, 0.08);
     }
 
     *{box-sizing:border-box}
+
     body{
       margin:0;
-      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
-      background: linear-gradient(180deg, #faf9ff 0%, #f5f8ff 100%);
+      font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+      background:var(--bg);
       color:var(--text);
     }
 
     .wrap{
-      max-width:1100px;
-      margin:24px auto;
-      padding:0 16px 28px;
+      max-width:1080px;
+      margin:22px auto 30px;
+      padding:0 16px;
     }
 
-    .topbar{
+    .mainCard{
+      background:var(--card);
+      border:3px solid #d7d9ea;
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:26px 26px 28px;
+    }
+
+    .titleBar{
       display:flex;
       align-items:center;
-      gap:14px;
+      gap:16px;
       margin-bottom:18px;
       flex-wrap:wrap;
     }
 
-    .logo{
-      width:54px;
-      height:54px;
-      border-radius:14px;
-      background:linear-gradient(135deg,var(--purple),var(--blue));
+    .badge{
+      background:var(--purple);
       color:#fff;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:24px;
-      font-weight:800;
-      box-shadow:var(--shadow);
-      flex:0 0 auto;
+      border-radius:18px;
+      padding:12px 16px;
+      font-weight:900;
+      font-size:1.1rem;
     }
 
     h1{
       margin:0;
-      font-size:clamp(1.6rem, 2.8vw, 2.2rem);
+      font-size:clamp(1.5rem,2.5vw,2.2rem);
       color:var(--purple-dark);
     }
 
-    .subtitle{
+    .sub{
       margin-top:4px;
       color:var(--muted);
-      font-size:1rem;
-      font-weight:600;
+      font-weight:700;
     }
 
-    .grid{
-      display:grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap:18px;
-    }
-
-    @media (max-width: 900px){
-      .grid{grid-template-columns:1fr}
-    }
-
-    .card{
-      background:var(--card);
-      border:2px solid var(--border);
-      border-radius:20px;
-      box-shadow:var(--shadow);
-      padding:18px;
-    }
-
-    .stats{
+    .topStats{
       display:grid;
       grid-template-columns:repeat(4,1fr);
-      gap:10px;
-      margin-bottom:14px;
+      gap:16px;
+      margin-bottom:22px;
     }
 
-    @media (max-width: 720px){
-      .stats{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:760px){
+      .topStats{grid-template-columns:repeat(2,1fr)}
     }
 
-    .pill{
-      background:var(--purple-light);
-      border:2px solid #ddd6ff;
-      border-radius:16px;
-      padding:10px 12px;
+    .stat{
+      border:3px solid #d3caf8;
+      background:#f1edf9;
+      border-radius:22px;
+      padding:20px 12px;
       text-align:center;
-      min-height:74px;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
     }
 
-    .pill .label{
-      font-size:.86rem;
-      color:var(--muted);
-      font-weight:700;
-      margin-bottom:4px;
-    }
-
-    .pill .value{
-      font-size:1.1rem;
+    .stat .label{
+      color:#657086;
       font-weight:800;
+      font-size:1rem;
+      margin-bottom:8px;
+    }
+
+    .stat .value{
       color:var(--purple-dark);
+      font-weight:900;
+      font-size:1.2rem;
     }
 
     .how{
+      border:3px dashed #e8c56c;
       background:#fffdf7;
-      border:2px dashed #f0d48a;
-      border-radius:16px;
-      padding:14px 16px;
-      margin-bottom:14px;
+      border-radius:24px;
+      padding:20px 24px;
+      margin-bottom:22px;
     }
 
     .how h3{
-      margin:0 0 8px 0;
-      font-size:1rem;
-      color:#9b6a00;
+      margin:0 0 10px;
+      color:#9b6900;
+      font-size:1.05rem;
     }
 
     .how ul{
-      margin:8px 0 0 18px;
-      padding:0;
-      line-height:1.6;
+      margin:0;
+      padding-left:26px;
+      line-height:1.65;
+      font-size:1rem;
     }
 
-    .sectionTag{
+    .pill{
       display:inline-block;
-      padding:6px 12px;
-      border-radius:999px;
-      font-size:.9rem;
-      font-weight:800;
-      background:#eef2ff;
+      padding:10px 18px;
+      background:#edf0fb;
+      border:1px solid #cdd7f0;
       color:var(--purple-dark);
-      border:1px solid #d7defe;
-      margin-bottom:8px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:1rem;
+      margin-bottom:16px;
     }
 
     .questionNum{
       font-size:1rem;
-      font-weight:800;
-      color:var(--muted);
-      margin:4px 0 10px;
+      color:#657086;
+      font-weight:900;
+      margin-bottom:18px;
     }
 
     .prompt{
-      font-size:1.18rem;
-      line-height:1.55;
-      margin:10px 0 16px;
-      min-height:86px;
+      font-size:1.35rem;
+      line-height:1.65;
+      min-height:120px;
+      margin-bottom:18px;
     }
 
     .options{
       display:grid;
-      gap:10px;
-      margin:14px 0 6px;
+      gap:16px;
+      margin:12px 0 8px;
     }
 
     .optionBtn{
       width:100%;
       text-align:left;
-      border:2px solid var(--border);
       background:#fff;
-      border-radius:14px;
-      padding:14px 16px;
+      border:3px solid #d3d8ee;
+      color:#a8a9b2;
+      border-radius:20px;
+      padding:18px 24px;
       font-size:1rem;
-      font-weight:700;
+      font-weight:800;
       cursor:pointer;
-      transition:.16s ease;
+      transition:0.15s ease;
     }
 
-    .optionBtn:hover{
+    .optionBtn.activeText{
+      color:var(--text);
+    }
+
+    .optionBtn:hover:not(:disabled){
       transform:translateY(-1px);
-      border-color:#bfc7ee;
       background:#fafbff;
     }
 
     .optionBtn.correct{
-      background:#eef9ec;
-      border-color:#90d68a;
-      color:#245d22;
+      background:var(--green-bg);
+      border-color:var(--green-border);
+      color:var(--green-text);
     }
 
     .optionBtn.wrong{
-      background:#fff0f3;
-      border-color:#f2a0af;
-      color:#922b3d;
+      background:var(--red-bg);
+      border-color:var(--red-border);
+      color:var(--red-text);
     }
 
     .status{
-      min-height:28px;
-      margin:10px 0 0;
+      min-height:34px;
       font-size:1rem;
-      font-weight:800;
+      font-weight:900;
+      margin:14px 0 10px;
     }
 
-    .status.ok{color:#2e7d32}
-    .status.bad{color:#c62828}
-    .status.info{color:var(--muted)}
+    .status.info{color:#657086}
+    .status.ok{color:#2f7d34}
+    .status.bad{color:#cc3b2d}
+    .status.warn{color:#9b6900}
 
-    .spellBox{
-      margin-top:6px;
+    .controls{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .ctrl{
+      border:none;
+      border-radius:18px;
+      padding:16px 22px;
+      font-size:1rem;
+      font-weight:900;
+      cursor:pointer;
+      transition:0.15s ease;
+    }
+
+    .ctrl:hover:not(:disabled){
+      transform:translateY(-1px);
+    }
+
+    .ctrl:disabled{
+      opacity:0.55;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    .btn-restart{
+      background:#f8eaee;
+      color:#9f3042;
+    }
+
+    .btn-hint{
+      background:#e9eefb;
+      color:#5e5bc0;
+    }
+
+    .btn-next{
+      background:var(--purple);
+      color:#fff;
+    }
+
+    .btn-clear{
+      background:#f3f5fa;
+      color:#5c667a;
+    }
+
+    .btn-check{
+      background:#e9f6e8;
+      color:#29652d;
+    }
+
+    .btn-redo{
+      background:#fff2dd;
+      color:#9b6100;
+    }
+
+    .hintBox{
+      display:none;
+      margin-top:8px;
+      border:2px dashed var(--yellow-border);
+      background:var(--yellow-bg);
+      color:var(--yellow-text);
+      border-radius:18px;
+      padding:14px 16px;
+      font-weight:800;
+      line-height:1.5;
+    }
+
+    .hidden{
+      display:none !important;
+    }
+
+    .spellTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:8px;
     }
 
     .timer{
-      font-size:1rem;
-      font-weight:800;
       color:var(--purple-dark);
-      margin:6px 0 4px;
+      font-weight:900;
+      font-size:1rem;
     }
 
     .tip{
-      font-size:.92rem;
       color:var(--muted);
-      margin-bottom:10px;
-    }
-
-    .answerSlots{
-      min-height:58px;
-      border:2px dashed #cfc7f6;
-      background:#faf8ff;
-      border-radius:16px;
-      padding:12px 14px;
-      display:flex;
-      align-items:center;
-      gap:6px;
-      flex-wrap:wrap;
-      font-size:1.25rem;
-      font-weight:900;
-      letter-spacing:.03em;
+      font-size:0.95rem;
+      font-weight:700;
       margin-bottom:12px;
     }
 
-    .slotLetter{
+    .answerBox{
+      min-height:72px;
+      border:3px dashed #d7cbff;
+      background:#faf7ff;
+      border-radius:22px;
+      padding:16px 18px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+      font-size:1.25rem;
+      font-weight:900;
+    }
+
+    .slot{
       min-width:18px;
       text-align:center;
       color:var(--purple-dark);
     }
 
-    .slotBlank{
-      color:#b8b2dd;
+    .slot.blank{
+      color:#b8afd9;
     }
 
     .letterBank{
       display:flex;
       flex-wrap:wrap;
-      gap:10px;
-      margin:12px 0 10px;
+      gap:12px;
+      margin-bottom:8px;
     }
 
     .letterBtn{
-      min-width:48px;
-      height:48px;
+      min-width:52px;
+      height:52px;
       border:none;
-      border-radius:14px;
+      border-radius:16px;
+      background:linear-gradient(180deg,#8f7fe1,#7562c8);
+      color:#fff;
       font-size:1.05rem;
       font-weight:900;
       cursor:pointer;
-      background:linear-gradient(180deg,#8f7de2,#7261c8);
-      color:#fff;
-      box-shadow:0 5px 14px rgba(114, 97, 200, .22);
-      transition:.15s ease;
+      box-shadow:0 5px 14px rgba(104, 87, 194, 0.18);
+      transition:0.15s ease;
     }
 
-    .letterBtn:hover{transform:translateY(-1px)}
+    .letterBtn:hover:not(:disabled){
+      transform:translateY(-1px);
+    }
+
     .letterBtn.used{
-      opacity:.35;
+      opacity:0.35;
       cursor:not-allowed;
       transform:none;
     }
 
-    .controls{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      margin-top:12px;
-    }
-
-    button.ctrl{
-      border:none;
-      border-radius:14px;
-      padding:12px 16px;
-      font-size:.98rem;
-      font-weight:800;
-      cursor:pointer;
-      transition:.15s ease;
-    }
-
-    button.ctrl:hover{transform:translateY(-1px)}
-
-    .primary{background:var(--purple); color:#fff}
-    .secondary{background:#eef2ff; color:var(--purple-dark)}
-    .green{background:#eaf8e8; color:#236127}
-    .orange{background:#fff3df; color:#9b5e00}
-    .red{background:#fff0f3; color:#9a2941}
-    .ghost{background:#f6f7fb; color:#50576a}
-
-    .hintBox{
-      margin-top:12px;
-      background:#fff9e8;
-      border:2px dashed #efcf71;
-      border-radius:14px;
-      padding:12px 14px;
-      color:#7c5a00;
-      font-weight:700;
-      display:none;
-    }
-
-    .reviewList{
-      margin-top:8px;
-      font-size:.98rem;
-      color:var(--muted);
-      line-height:1.7;
-    }
-
-    .wordPanel h2{
-      margin:0 0 10px;
-      font-size:1.15rem;
-      color:var(--purple-dark);
-    }
-
-    .wordPanel p{
-      margin:0 0 12px;
-      color:var(--muted);
-      line-height:1.55;
-    }
-
-    .wordGroup{
-      margin:14px 0;
-      padding:12px 12px 10px;
-      border:2px solid var(--border);
-      border-radius:16px;
-      background:#fcfcff;
-    }
-
-    .wordGroup h3{
-      margin:0 0 8px;
-      font-size:1rem;
-      color:#4a4f66;
-    }
-
-    .chips{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-    }
-
-    .chip{
-      background:#f1efff;
-      border:1px solid #d8d1ff;
-      color:var(--purple-dark);
-      border-radius:999px;
-      padding:8px 10px;
-      font-weight:800;
-      font-size:.93rem;
-    }
-
-    .footerNote{
-      margin-top:14px;
-      color:var(--muted);
-      font-size:.95rem;
-      line-height:1.6;
-      font-weight:700;
-    }
-
-    .hidden{display:none !important;}
-
     .endBox{
       text-align:center;
-      padding:18px 6px 4px;
+      padding:14px 10px 8px;
     }
 
     .endBox h2{
       color:var(--purple-dark);
-      margin:0 0 10px;
-      font-size:1.7rem;
+      font-size:1.9rem;
+      margin:0 0 12px;
     }
 
-    .endScore{
-      font-size:1.15rem;
+    .endText{
+      font-size:1.1rem;
       font-weight:900;
-      margin-bottom:12px;
+      margin-bottom:10px;
+    }
+
+    .reviewText{
+      color:var(--muted);
+      font-weight:700;
+      line-height:1.6;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar">
-      <div class="logo">GA</div>
-      <div>
-        <h1>Unit 8 – Sketches in a Gallery</h1>
-        <div class="subtitle">Online Practice · Meaning + Spelling Cloze (Click Letters)</div>
+    <div class="mainCard">
+      <div class="titleBar">
+        <div class="badge">GA5</div>
+        <div>
+          <h1>Unit 8 – Sketches in a Gallery</h1>
+          <div class="sub">Online Practice · Meaning + Spelling Cloze</div>
+        </div>
       </div>
-    </div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="stats">
-          <div class="pill">
+      <div id="quizArea">
+        <div class="topStats">
+          <div class="stat">
             <div class="label">Progress</div>
             <div class="value" id="progressText">1/20</div>
           </div>
-          <div class="pill">
+          <div class="stat">
             <div class="label">Score</div>
             <div class="value" id="scoreText">0</div>
           </div>
-          <div class="pill">
+          <div class="stat">
             <div class="label">Mode</div>
             <div class="value" id="modeText">Main</div>
           </div>
-          <div class="pill">
+          <div class="stat">
             <div class="label">Part</div>
             <div class="value" id="partText">Meaning</div>
           </div>
@@ -439,87 +421,53 @@
           <h3>How to play:</h3>
           <ul>
             <li><b>Meaning:</b> Click the best answer.</li>
-            <li><b>Spelling:</b> Click letters to spell the missing word. Timer starts on your first letter.</li>
-            <li>Use <b>Redo</b> to try the spelling question again.</li>
-            <li>Use <b>Restart</b> to start the whole quiz over.</li>
+            <li><b>Spelling:</b> Click letters to spell the missing word. The timer starts on your first letter.</li>
+            <li>You get a chance to <b>try again</b> before the answer is shown.</li>
+            <li>Use <b>Hint</b> if you need help.</li>
+            <li>Use <b>Redo</b> to retry a spelling question.</li>
+            <li>Use <b>Restart</b> to start the whole quiz again.</li>
           </ul>
         </div>
 
-        <div id="quizArea">
-          <div class="sectionTag" id="sectionTag">Meaning</div>
-          <div class="questionNum" id="questionNum">Question 1 of 20</div>
-          <div class="prompt" id="prompt"></div>
+        <div class="pill" id="sectionTag">Meaning</div>
+        <div class="questionNum" id="questionNum">Question 1 of 20</div>
+        <div class="prompt" id="prompt"></div>
 
-          <div id="meaningArea">
-            <div class="options" id="options"></div>
-          </div>
+        <div id="meaningArea">
+          <div class="options" id="options"></div>
+        </div>
 
-          <div id="spellingArea" class="spellBox hidden">
+        <div id="spellingArea" class="hidden">
+          <div class="spellTop">
             <div class="timer" id="timerText">Time: 20 s</div>
-            <div class="tip">Tip: Clear restarts the 20s.</div>
-            <div style="font-weight:800; margin-bottom:8px;">Your spelling:</div>
-            <div class="answerSlots" id="answerSlots"></div>
-            <div class="letterBank" id="letterBank"></div>
-
-            <div class="controls">
-              <button class="ctrl ghost" onclick="clearSpelling()">Clear</button>
-              <button class="ctrl orange" onclick="redoSpelling()">Redo</button>
-              <button class="ctrl green" onclick="checkSpelling()">Check</button>
-            </div>
           </div>
-
-          <div class="status info" id="statusMsg"></div>
-          <div class="hintBox" id="hintBox"></div>
+          <div class="tip">Click letters to build the missing word. Use Clear if you want to start the word again.</div>
+          <div class="answerBox" id="answerSlots"></div>
+          <div class="letterBank" id="letterBank"></div>
 
           <div class="controls">
-            <button class="ctrl red" onclick="restartQuiz()">Restart</button>
-            <button class="ctrl secondary" onclick="showHint()">Hint</button>
-            <button class="ctrl primary" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+            <button class="ctrl btn-clear" onclick="clearSpelling()">Clear</button>
+            <button class="ctrl btn-redo" onclick="redoSpelling()">Redo</button>
+            <button class="ctrl btn-check" onclick="checkSpelling()">Check</button>
           </div>
         </div>
 
-        <div id="endArea" class="hidden endBox">
-          <h2>Great job!</h2>
-          <div class="endScore" id="finalScoreText"></div>
-          <div class="reviewList" id="reviewSummary"></div>
-          <div class="controls" style="justify-content:center; margin-top:18px;">
-            <button class="ctrl primary" onclick="restartQuiz()">Restart Quiz</button>
-          </div>
+        <div class="status info" id="statusMsg"></div>
+        <div class="hintBox" id="hintBox"></div>
+
+        <div class="controls">
+          <button class="ctrl btn-restart" onclick="restartQuiz()">Restart</button>
+          <button class="ctrl btn-hint" onclick="showHint()">Hint</button>
+          <button class="ctrl btn-next" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
         </div>
       </div>
 
-      <div class="card wordPanel">
-        <h2>Quick Word List Unit 8</h2>
-        <p>Use this list to self-check after the quiz. This panel hides during spelling in your Unit 7 page style, but here it stays visible for easy review.</p>
-
-        <div class="wordGroup">
-          <h3>Art vocabulary:</h3>
-          <div class="chips">
-            <span class="chip">exhibition</span>
-            <span class="chip">frame</span>
-            <span class="chip">landscape</span>
-            <span class="chip">texture</span>
-            <span class="chip">shading</span>
-            <span class="chip">perspective</span>
-            <span class="chip">contrast</span>
-            <span class="chip">space</span>
-            <span class="chip">stained</span>
-            <span class="chip">brilliant</span>
-          </div>
-        </div>
-
-        <div class="wordGroup">
-          <h3>Words in Context:</h3>
-          <div class="chips">
-            <span class="chip">ignore</span>
-            <span class="chip">worries</span>
-            <span class="chip">famous</span>
-            <span class="chip">speechless</span>
-          </div>
-        </div>
-
-        <div class="footerNote">
-          Parts: Meaning → Spelling Cloze → Review (missed only).
+      <div id="endArea" class="hidden endBox">
+        <h2>Great job!</h2>
+        <div class="endText" id="finalScoreText"></div>
+        <div class="reviewText" id="reviewSummary"></div>
+        <div class="controls" style="justify-content:center; margin-top:18px;">
+          <button class="ctrl btn-next" onclick="restartQuiz()">Restart Quiz</button>
         </div>
       </div>
     </div>
@@ -609,13 +557,13 @@
       {
         type: "spelling",
         answer: "worries",
-        prompt: "Theo never shows his artwork because he ______ that it isn't good.",
+        prompt: "Theo ______ that his artwork isn't good.",
         hint: "It means feels nervous or concerned."
       },
       {
         type: "spelling",
         answer: "famous",
-        prompt: "Zayan Kahn is a ______ artist. Many people know him.",
+        prompt: "Zayan Khan is a ______ artist. Many people know him.",
         hint: "It means well-known."
       },
       {
@@ -639,7 +587,7 @@
       {
         type: "spelling",
         answer: "perspective",
-        prompt: "“That’s an interesting ______,” the man comments.",
+        prompt: "\"That's an interesting ______,\" the man comments.",
         hint: "It can mean a way of thinking or a way of drawing distance."
       },
       {
@@ -667,16 +615,18 @@
     let score = 0;
     let mode = "Main";
     let missed = [];
+
     let awaitingNext = false;
+    let attemptCount = 0;
+    let hintUsedThisQuestion = false;
 
     let spellingState = {
-      currentAnswer: "",
       chosen: [],
       timer: 20,
       timerId: null,
       started: false,
       checked: false,
-      letterPool: []
+      pool: []
     };
 
     const progressText = document.getElementById("progressText");
@@ -702,9 +652,9 @@
 
     function shuffle(arr){
       const a = [...arr];
-      for(let i=a.length-1;i>0;i--){
-        const j = Math.floor(Math.random()*(i+1));
-        [a[i],a[j]] = [a[j],a[i]];
+      for(let i = a.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
       }
       return a;
     }
@@ -719,19 +669,22 @@
       scoreText.textContent = score;
       modeText.textContent = mode;
       const q = allQuestions[currentIndex];
-      const partLabel = q && q.type === "meaning" ? "Meaning" : "Spelling";
-      partText.textContent = partLabel;
-      sectionTag.textContent = partLabel;
+      const label = q.type === "meaning" ? "Meaning" : "Spelling";
+      partText.textContent = label;
+      sectionTag.textContent = label;
       questionNum.textContent = `Question ${Math.min(currentIndex + 1, allQuestions.length)} of ${allQuestions.length}`;
     }
 
-    function clearStatus(){
+    function resetPerQuestionState(){
+      awaitingNext = false;
+      attemptCount = 0;
+      hintUsedThisQuestion = false;
       statusMsg.textContent = "";
       statusMsg.className = "status info";
       nextBtn.disabled = true;
-      awaitingNext = false;
       hintBox.style.display = "none";
       hintBox.textContent = "";
+      stopTimer();
     }
 
     function renderQuestion(){
@@ -739,9 +692,9 @@
         if(mode === "Main" && missed.length > 0){
           mode = "Review";
           allQuestions = missed.map(item => item.question);
-          currentIndex = 0;
           missed = [];
-        }else{
+          currentIndex = 0;
+        } else {
           showEnd();
           return;
         }
@@ -749,12 +702,12 @@
 
       const q = allQuestions[currentIndex];
       updateTop();
-      clearStatus();
+      resetPerQuestionState();
       promptEl.innerHTML = q.prompt;
 
       if(q.type === "meaning"){
         renderMeaning(q);
-      }else{
+      } else {
         renderSpelling(q);
       }
     }
@@ -764,20 +717,21 @@
       spellingArea.classList.add("hidden");
       optionsEl.innerHTML = "";
 
-      q.options.forEach(opt=>{
+      q.options.forEach(opt => {
         const btn = document.createElement("button");
-        btn.className = "optionBtn";
+        btn.className = "optionBtn activeText";
         btn.textContent = opt;
-        btn.onclick = () => chooseMeaning(btn, opt, q.answer, q);
+        btn.onclick = () => chooseMeaning(btn, opt, q);
         optionsEl.appendChild(btn);
       });
     }
 
-    function chooseMeaning(btn, selected, answer, q){
+    function chooseMeaning(btn, selected, q){
       if(awaitingNext) return;
 
+      const answer = q.answer;
       const allBtns = [...document.querySelectorAll(".optionBtn")];
-      allBtns.forEach(b => b.disabled = true);
+      attemptCount++;
 
       if(selected === answer){
         btn.classList.add("correct");
@@ -785,119 +739,141 @@
         statusMsg.className = "status ok";
         score++;
         scoreText.textContent = score;
-      }else{
-        btn.classList.add("wrong");
-        const correctBtn = allBtns.find(b => b.textContent === answer);
-        if(correctBtn) correctBtn.classList.add("correct");
-        statusMsg.textContent = `Not quite. Correct answer: ${answer}`;
+        allBtns.forEach(b => b.disabled = true);
+        awaitingNext = true;
+        nextBtn.disabled = false;
+        return;
+      }
+
+      btn.classList.add("wrong");
+      btn.disabled = true;
+
+      if(attemptCount === 1 && !hintUsedThisQuestion){
+        statusMsg.textContent = "Not quite. Try again or click Hint.";
         statusMsg.className = "status bad";
-        if(mode === "Main"){
-          missed.push({question:q});
-        }
+        return;
+      }
+
+      const correctBtn = allBtns.find(b => b.textContent === answer);
+      if(correctBtn){
+        correctBtn.classList.add("correct");
+      }
+
+      statusMsg.textContent = `Not quite. Correct answer: ${answer}`;
+      statusMsg.className = "status bad";
+      allBtns.forEach(b => b.disabled = true);
+
+      if(mode === "Main"){
+        addMissedQuestion(q);
       }
 
       awaitingNext = true;
       nextBtn.disabled = false;
     }
 
-    function buildLetterPool(answer){
-      const extras = "aeioubcdfghlmnprstuy";
-      let chars = answer.split("");
-      while(chars.length < Math.max(10, answer.length + 3)){
-        chars.push(extras[Math.floor(Math.random() * extras.length)]);
-      }
-      return shuffle(chars);
-    }
-
     function renderSpelling(q){
       meaningArea.classList.add("hidden");
       spellingArea.classList.remove("hidden");
 
-      stopTimer();
-      spellingState.currentAnswer = q.answer;
       spellingState.chosen = [];
       spellingState.timer = 20;
       spellingState.started = false;
       spellingState.checked = false;
-      spellingState.letterPool = buildLetterPool(q.answer);
+      spellingState.pool = buildLetterPool(q.answer);
 
       timerText.textContent = `Time: ${spellingState.timer} s`;
-      drawAnswerSlots();
+      drawAnswerSlots(q.answer.length);
       drawLetterBank();
     }
 
-    function drawAnswerSlots(){
+    function buildLetterPool(answer){
+      const extras = "aeioubcdfghlmnprstuvwy";
+      let letters = answer.split("");
+      while(letters.length < Math.max(answer.length + 3, 10)){
+        letters.push(extras[Math.floor(Math.random() * extras.length)]);
+      }
+      return shuffle(letters);
+    }
+
+    function drawAnswerSlots(answerLength){
       answerSlots.innerHTML = "";
-      const answerLen = spellingState.currentAnswer.length;
-      for(let i=0;i<answerLen;i++){
+      for(let i = 0; i < answerLength; i++){
         const span = document.createElement("span");
-        span.className = "slotLetter " + (spellingState.chosen[i] ? "" : "slotBlank");
-        span.textContent = spellingState.chosen[i] || "_";
+        const chosen = spellingState.chosen[i];
+        span.className = "slot " + (chosen ? "" : "blank");
+        span.textContent = chosen ? chosen.letter : "_";
         answerSlots.appendChild(span);
       }
     }
 
     function drawLetterBank(){
       letterBank.innerHTML = "";
-      spellingState.letterPool.forEach((letter, idx)=>{
+      spellingState.pool.forEach((letter, idx) => {
         const btn = document.createElement("button");
         btn.className = "letterBtn";
         btn.textContent = letter;
+
         if(spellingState.chosen.some(item => item.index === idx)){
           btn.classList.add("used");
           btn.disabled = true;
         }
-        btn.onclick = ()=>pickLetter(letter, idx);
+
+        btn.onclick = () => pickLetter(letter, idx);
         letterBank.appendChild(btn);
       });
     }
 
     function pickLetter(letter, idx){
-      if(awaitingNext || spellingState.checked) return;
-      if(spellingState.chosen.length >= spellingState.currentAnswer.length) return;
+      if(awaitingNext) return;
+
+      const q = allQuestions[currentIndex];
+      if(spellingState.chosen.some(item => item.index === idx)) return;
+      if(spellingState.chosen.length >= q.answer.length) return;
 
       if(!spellingState.started){
         spellingState.started = true;
         startTimer();
       }
 
-      if(spellingState.chosen.some(item => item.index === idx)) return;
-      spellingState.chosen.push({letter, index:idx});
-      drawAnswerSlots();
+      spellingState.chosen.push({letter, index: idx});
+      drawAnswerSlots(q.answer.length);
       drawLetterBank();
     }
 
     function clearSpelling(){
+      if(awaitingNext) return;
+      const q = allQuestions[currentIndex];
       stopTimer();
+      spellingState.chosen = [];
       spellingState.timer = 20;
       spellingState.started = false;
       spellingState.checked = false;
       timerText.textContent = `Time: ${spellingState.timer} s`;
-      spellingState.chosen = [];
-      drawAnswerSlots();
+      drawAnswerSlots(q.answer.length);
       drawLetterBank();
       statusMsg.textContent = "Cleared. Try again.";
       statusMsg.className = "status info";
     }
 
     function redoSpelling(){
-      clearSpelling();
+      if(awaitingNext) return;
+      attemptCount = 0;
+      hintUsedThisQuestion = false;
       hintBox.style.display = "none";
       hintBox.textContent = "";
-      nextBtn.disabled = true;
-      awaitingNext = false;
+      clearSpelling();
     }
 
     function startTimer(){
       stopTimer();
-      spellingState.timerId = setInterval(()=>{
+      spellingState.timerId = setInterval(() => {
         spellingState.timer--;
         timerText.textContent = `Time: ${spellingState.timer} s`;
         if(spellingState.timer <= 0){
           stopTimer();
-          autoCheckSpelling();
+          handleSpellingTimeUp();
         }
-      },1000);
+      }, 1000);
     }
 
     function stopTimer(){
@@ -908,63 +884,104 @@
     }
 
     function currentTypedWord(){
-      return spellingState.chosen.map(x=>x.letter).join("");
+      return spellingState.chosen.map(x => x.letter).join("").toLowerCase();
     }
 
     function checkSpelling(){
-      if(awaitingNext || spellingState.checked) return;
-      spellingState.checked = true;
-      stopTimer();
+      if(awaitingNext) return;
 
       const q = allQuestions[currentIndex];
-      const typed = currentTypedWord().toLowerCase();
-      const answer = spellingState.currentAnswer.toLowerCase();
+      const typed = currentTypedWord();
+      const answer = q.answer.toLowerCase();
 
       if(typed === answer){
+        stopTimer();
         statusMsg.textContent = "Correct!";
         statusMsg.className = "status ok";
         score++;
         scoreText.textContent = score;
-      }else{
-        statusMsg.textContent = `Not quite. Correct answer: ${spellingState.currentAnswer}`;
+        disableLetterBank();
+        awaitingNext = true;
+        nextBtn.disabled = false;
+        return;
+      }
+
+      attemptCount++;
+
+      if(attemptCount === 1 && !hintUsedThisQuestion){
+        statusMsg.textContent = "Not quite. Try again or click Hint.";
         statusMsg.className = "status bad";
-        if(mode === "Main"){
-          missed.push({question:q});
-        }
+        return;
+      }
+
+      stopTimer();
+      statusMsg.textContent = `Not quite. Correct answer: ${q.answer}`;
+      statusMsg.className = "status bad";
+      disableLetterBank();
+
+      if(mode === "Main"){
+        addMissedQuestion(q);
       }
 
       awaitingNext = true;
       nextBtn.disabled = false;
     }
 
-    function autoCheckSpelling(){
+    function handleSpellingTimeUp(){
       if(awaitingNext) return;
-      spellingState.checked = true;
+
       const q = allQuestions[currentIndex];
-      const typed = currentTypedWord().toLowerCase();
-      const answer = spellingState.currentAnswer.toLowerCase();
+      const typed = currentTypedWord();
+      const answer = q.answer.toLowerCase();
 
       if(typed === answer){
         statusMsg.textContent = "Time's up, but your spelling is correct!";
         statusMsg.className = "status ok";
         score++;
         scoreText.textContent = score;
-      }else{
-        statusMsg.textContent = `Time's up. Correct answer: ${spellingState.currentAnswer}`;
+      } else {
+        attemptCount++;
+
+        if(attemptCount === 1 && !hintUsedThisQuestion){
+          statusMsg.textContent = "Time's up. Try again or click Hint.";
+          statusMsg.className = "status warn";
+
+          spellingState.timer = 20;
+          spellingState.started = false;
+          timerText.textContent = `Time: ${spellingState.timer} s`;
+          return;
+        }
+
+        statusMsg.textContent = `Time's up. Correct answer: ${q.answer}`;
         statusMsg.className = "status bad";
+
         if(mode === "Main"){
-          missed.push({question:q});
+          addMissedQuestion(q);
         }
       }
 
+      disableLetterBank();
       awaitingNext = true;
       nextBtn.disabled = false;
     }
 
+    function disableLetterBank(){
+      const letterButtons = document.querySelectorAll(".letterBtn");
+      letterButtons.forEach(btn => btn.disabled = true);
+    }
+
     function showHint(){
       const q = allQuestions[currentIndex];
+      hintUsedThisQuestion = true;
       hintBox.style.display = "block";
       hintBox.textContent = `Hint: ${q.hint}`;
+    }
+
+    function addMissedQuestion(q){
+      const exists = missed.some(item => item.question.prompt === q.prompt && item.question.answer === q.answer);
+      if(!exists){
+        missed.push({question: q});
+      }
     }
 
     function nextQuestion(){
@@ -978,11 +995,9 @@
       quizArea.classList.add("hidden");
       endArea.classList.remove("hidden");
       finalScoreText.textContent = `Final score: ${score}`;
-      if(mode === "Review"){
-        reviewSummary.textContent = "You finished Main and Review. Nice work!";
-      }else{
-        reviewSummary.textContent = "You finished the quiz.";
-      }
+      reviewSummary.textContent = mode === "Review"
+        ? "You finished both Main and Review. Nice work!"
+        : "You finished the quiz.";
     }
 
     function restartQuiz(){
